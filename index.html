@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Fotografía Profesional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MiFotografía</div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="nav-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="acerca_de_mi.html">Acerca de mí</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Bienvenidos a Mi Fotografía</h1>
+            <p>Capturando momentos únicos y especiales</p>
+            <a href="galeria.html" class="btn-primary">Ver Galería</a>
+        </div>
+    </section>
+
+    <main>
+        <section class="intro">
+            <h2>Explora Mi Mundo Fotográfico</h2>
+            <p>Fotografía de bodas, eventos, retratos y productos con un estilo profesional y elegante.</p>
+        </section>
+
+        <section class="card-container">
+            <div class="card">
+                <img src="servicio1.jpg" alt="Servicio 1">
+                <div class="card-content">
+                    <h3>Bodas</h3>
+                    <p>Capturamos los momentos más importantes de tu gran día con elegancia y detalle.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="servicio2.jpg" alt="Servicio 2">
+                <div class="card-content">
+                    <h3>Retratos</h3>
+                    <p>Sesiones de retrato profesionales para empresas o personales con estilo único.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="servicio3.jpg" alt="Servicio 3">
+                <div class="card-content">
+                    <h3>Eventos</h3>
+                    <p>Cubrimos eventos corporativos o sociales, destacando cada momento especial.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-wrapper">
+          <!-- Información de la empresa -->
+          <div class="footer-column about">
+            <h2 class="footer-logo">MiEmpresa</h2>
+            <p>
+              Somos líderes en soluciones empresariales digitales. 
+              Innovación, diseño y estrategia para potenciar tu crecimiento.
+            </p>
+            <div class="social-links">
+        <!-- Botón flotante de WhatsApp -->
+<a href="https://wa.link/u6gjzp" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+             <!-- Botón flotante de Instagram -->
+<a href="https://www.instagram.com/fotografia.sff/" class="instagram-float" target="_blank" aria-label="Instagram">
+    <i class="bi bi-instagram"></i>
+  </a>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+            </div>
+          </div>
+      
+          <!-- Enlaces -->
+          <div class="footer-column links">
+            <h3>Enlaces</h3>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="acerca.html">Acerca de</a></li>
+              <li><a href="servicios.html">Servicios</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+      
+          <!-- Información de contacto -->
+          <div class="footer-column contact">
+            <h3>Contacto</h3>
+            <ul>
+              <li><i class="bi bi-geo-alt"></i> Buenos Aires, Argentina</li>
+              <li>
+                <i class="bi bi-envelope"></i>
+                <a href="mailto:sfernandezfoto@gmail.com">sfernandezfoto@gmail.com</a>
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+              </li>
+              
+              <li><i class="bi bi-telephone"></i>+54 11 5052-9474</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="footer-bottom">
+          <p>© 2025 MiFotografía | Todos los derechos reservados.</p>
+        </div>
+      </footer>
+      
+      <!-- Bootstrap Icons -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+      
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,931 @@
+/* ============================================================
+💼 ESTILO CORPORATIVO PREMIUM – V35
+Diseño: elegante, minimalista, formal, responsive, animado
+============================================================ */
+
+/* ===============================
+   RESET GLOBAL
+=============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --color-primary: #1a73e8;
+    --color-secondary: #0f4c81;
+    --color-bg: #fefefe;
+    --color-text: #222;
+    --color-header: #111;
+    --color-header-text: #fff;
+    --transition: 0.4s;
+    --font-main: 'Poppins', 'Roboto', Arial, sans-serif;
+    --radius: 12px;
+    --shadow-light: rgba(0,0,0,0.07);
+    --shadow-dark: rgba(0,0,0,0.18);
+}
+
+/* ===============================
+   BODY
+=============================== */
+body {
+    font-family: var(--font-main);
+    line-height: 1.65;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    font-size: 1rem;
+}
+
+/* ===============================
+   HEADER & NAV
+=============================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: var(--color-header);
+    box-shadow: 0 2px 16px var(--shadow-dark);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+}
+
+nav .logo {
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--color-header-text);
+    letter-spacing: 1.2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    transition: max-height var(--transition) ease;
+}
+
+nav ul li a {
+    color: var(--color-header-text);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding: 0.3rem 0;
+    transition: color var(--transition);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    transition: width var(--transition) ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--color-primary);
+}
+
+/* ===============================
+   MENU HAMBURGUESA (MÓVILES)
+=============================== */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.nav-toggle span {
+    height: 3px;
+    width: 30px;
+    background: var(--color-header-text);
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+.nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-header);
+        flex-direction: column;
+        overflow: hidden;
+        max-height: 0;
+        padding: 0;
+    }
+
+    nav ul.active {
+        max-height: 500px;
+        padding: 1rem 0;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+}
+
+/* ===============================
+   BANNER
+=============================== */
+.banner {
+    background: url('banner.jpg') no-repeat center center/cover;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+.banner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    transition: background 0.5s ease;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.banner h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+}
+
+.banner p {
+    font-size: 1.3rem;
+    max-width: 750px;
+    margin: 0 auto;
+    color: #f0f0f0;
+}
+
+.banner {
+    background-attachment: fixed;
+}
+
+/* ===============================
+   BOTONES
+=============================== */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 15px var(--shadow-light);
+}
+
+.btn-primary:hover {
+    background: var(--color-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px var(--shadow-dark);
+}
+
+/* ===============================
+   MAIN CONTENT
+=============================== */
+main {
+    padding: 10rem 2rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+/* ===============================
+   CARDS
+=============================== */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 3rem;
+}
+
+.card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 25px var(--shadow-light);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px var(--shadow-dark);
+}
+
+.card img {
+    width: 100%;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+/* ===============================
+   FORMULARIOS
+=============================== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+input, textarea {
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 12px rgba(26,115,232,0.35);
+}
+
+button[type="submit"] {
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+button[type="submit"]:hover {
+    background: var(--color-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px var(--shadow-dark);
+}
+
+/* ===============================
+   ANIMACIONES
+=============================== */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 1024px) {
+    .banner h1 { font-size: 3rem; }
+    .banner p { font-size: 1.2rem; }
+}
+
+@media (max-width: 768px) {
+    main { padding: 8rem 1rem 2rem; }
+    .banner h1 { font-size: 2.2rem; }
+    .banner p { font-size: 1rem; }
+    .card-container { grid-template-columns: 1fr; }
+    nav ul { gap: 1rem; }
+}
+/* ============================================================
+   💼 FOOTER CORPORATIVO ELEGANTE – V7
+   Estilo: formal, minimalista, profesional, sobrio y premium
+============================================================ */
+
+.footer {
+    background: #0b0c10;
+    color: #e1e1e1;
+    font-family: "Poppins", "Inter", sans-serif;
+    padding-top: 70px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+  }
+  
+  .footer-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 60px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .footer-column h3 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    position: relative;
+  }
+  
+  .footer-column h3::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #007bff;
+  }
+  
+  .footer p {
+    font-size: 0.95rem;
+    color: #b5b5b5;
+    line-height: 1.8;
+    margin-top: 10px;
+  }
+  
+  .footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+  }
+  
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-column ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .footer-column ul li i {
+    color: #007bff;
+    margin-right: 10px;
+    font-size: 1rem;
+  }
+  
+  .footer-column ul li a {
+    color: #b5b5b5;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+  
+  .footer-column ul li a:hover {
+    color: #007bff;
+  }
+  
+  /* Redes sociales */
+  .social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .social-links a {
+    color: #b5b5b5;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+  }
+  
+  .social-links a:hover {
+    color: #007bff;
+    transform: translateY(-3px);
+  }
+  
+  /* Parte inferior */
+  .footer-bottom {
+    text-align: center;
+    margin-top: 60px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 25px 0;
+    font-size: 0.9rem;
+    color: #999;
+  }
+  
+  /* Hover suave para todo el footer */
+  .footer a,
+  .footer i {
+    transition: all 0.3s ease;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .footer-wrapper {
+      text-align: center;
+      gap: 40px;
+    }
+  
+    .footer-column h3::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  
+    .social-links {
+      justify-content: center;
+    }
+  }
+/* ============================================================
+   💬 BOTÓN FLOTANTE WHATSAPP – ESTILO CORPORATIVO
+   Diseño: elegante, formal, moderno, con animación suave
+============================================================ */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25d366;
+    color: #fff;
+    font-size: 1.9rem;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    z-index: 9999;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover animado */
+  .whatsapp-float:hover {
+    background: #20c35a;
+    transform: scale(1.07);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+  }
+  
+  /* Animación de entrada */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .whatsapp-float {
+    animation: fadeInUp 0.8s ease-in-out;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .whatsapp-float {
+      width: 52px;
+      height: 52px;
+      font-size: 1.6rem;
+      bottom: 20px;
+      right: 20px;
+    }
+  }
+  /* ============================================================
+   📷 BOTÓN FLOTANTE INSTAGRAM – ESTILO CORPORATIVO PREMIUM
+   Diseño: formal, elegante, moderno y animado
+============================================================ */
+
+.instagram-float {
+    position: fixed;
+    bottom: 100px; /* Ajusta para que no se superponga con WhatsApp */
+    right: 25px;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    color: #fff;
+    font-size: 1.8rem;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.9s ease-in-out;
+  }
+  
+  /* Hover animado */
+  .instagram-float:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 18px rgba(214, 36, 159, 0.45);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .instagram-float {
+      width: 52px;
+      height: 52px;
+      font-size: 1.6rem;
+      bottom: 90px;
+      right: 20px;
+    }
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f7;
+    margin: 0;
+    padding: 0;
+}
+
+.contact-form {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form h2 {
+    text-align: center;
+    color: #222;
+}
+
+.contact-form .form-subtitle {
+    text-align: center;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #0077ff;
+    box-shadow: 0 0 5px rgba(0,119,255,0.3);
+    outline: none;
+}
+
+.contact-form button {
+    padding: 14px;
+    border: none;
+    background-color: #0077ff;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.contact-form button:hover {
+    background-color: #005fcc;
+    transform: translateY(-2px);
+}
+
+.form-message {
+    text-align: center;
+    font-weight: 600;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.form-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.form-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.form-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* ============================================================
+   💼 FORMULARIO ULTRAMODERNO PREMIUM FULL WIDTH – V3
+   Diseño: elegante, minimalista, neumórfico, responsive
+============================================================ */
+
+/* ===============================
+   VARIABLES GLOBALES
+=============================== */
+:root {
+  --color-bg: #f0f4f8;
+  --color-card: #ffffff;
+  --color-border: #e0e7ff;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-accent: #60a5fa;
+  --radius-sm: 0.75rem;
+  --radius-full: 9999px;
+  --transition-speed: 0.3s;
+  --shadow-light: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+  --shadow-hover: 4px 4px 12px rgba(0,0,0,0.1), -4px -4px 12px rgba(255,255,255,0.7);
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ===============================
+   RESET GLOBAL
+=============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===============================
+   FORMULARIO FULL WIDTH NEUMÓRFICO
+=============================== */
+.fs-form {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem 4%;
+  background-color: var(--color-card);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-speed) ease-in-out;
+}
+
+.fs-form:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.fs-form fieldset {
+  display: grid;
+  gap: 1.25rem;
+  border: none;
+  padding: 0;
+}
+
+.fs-fieldset-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* ===============================
+   LABELS Y DESCRIPCIONES
+=============================== */
+.fs-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.fs-description {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ===============================
+   INPUTS, SELECT, TEXTAREA
+=============================== */
+.fs-input,
+.fs-select,
+.fs-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background-color: var(--color-bg);
+  box-shadow: inset 4px 4px 6px #d1d9e6, inset -4px -4px 6px #ffffff;
+  transition: all var(--transition-speed) ease-in-out;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.fs-input:focus,
+.fs-select:focus,
+.fs-textarea:focus {
+  box-shadow: inset 2px 2px 4px #d1d9e6, inset -2px -2px 4px #ffffff, 0 0 0 3px var(--color-accent);
+}
+
+.fs-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.fs-input::placeholder,
+.fs-textarea::placeholder {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ===============================
+   BOTONES MODERNOS
+=============================== */
+.fs-button {
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(145deg, #3b82f6, #2563eb);
+  color: var(--color-card);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+  transition: all var(--transition-speed) ease;
+  text-transform: uppercase;
+}
+
+.fs-button:hover {
+  background: linear-gradient(145deg, #2563eb, #3b82f6);
+  box-shadow: var(--shadow-hover);
+}
+
+.fs-button:focus-visible {
+  outline: 3px solid var(--color-accent);
+}
+
+/* ===============================
+   CHECKBOX & RADIO MODERNOS
+=============================== */
+.fs-checkbox,
+.fs-radio {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  background: var(--color-bg);
+  box-shadow: inset 4px 4px 6px #d1d9e6, inset -4px -4px 6px #ffffff;
+}
+
+.fs-radio {
+  border-radius: 50%;
+}
+
+.fs-checkbox:checked::after,
+.fs-radio:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-primary);
+  border-radius: inherit;
+}
+
+/* ===============================
+   SWITCH MODERNO
+=============================== */
+.fs-switch {
+  width: 3rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+  position: relative;
+  cursor: pointer;
+  box-shadow: inset 4px 4px 6px #d1d9e6, inset -4px -4px 6px #ffffff;
+  transition: all var(--transition-speed) ease;
+}
+
+.fs-switch::after {
+  content: '';
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  top: 0.125rem;
+  left: 0.125rem;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-speed) ease;
+}
+
+.fs-switch:checked::after {
+  transform: translateX(1.5rem);
+}
+
+/* ===============================
+   SLIDER MODERNO
+=============================== */
+.fs-slider {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-alt);
+  -webkit-appearance: none;
+  cursor: pointer;
+  box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+}
+
+.fs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  margin-top: -0.375rem;
+}
+
+.fs-slider::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 1024px) {
+  .fs-form {
+    padding: 2rem 3%;
+  }
+}
+
+@media (max-width: 640px) {
+  .fs-form {
+    padding: 1.5rem 2%;
+  }
+
+  .fs-form:where(.fs-layout__2-column) {
+    grid-template-columns: 1fr;
+  }
+}
